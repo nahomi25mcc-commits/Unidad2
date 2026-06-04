@@ -1,0 +1,38 @@
+<form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+ <input
+  type="text"
+  formControlName="titulo"
+  placeholder="Título">
+
+ <div
+  *ngIf="formulario.get('titulo')?.hasError('required')">
+
+   El título es obligatorio
+
+ </div>
+
+ <div
+  *ngIf="formulario.get('titulo')?.hasError('longitudMinima')">
+
+   Debe tener mínimo 5 caracteres
+
+ </div>
+
+ <input
+  type="text"
+  formControlName="descripcion"
+  placeholder="Descripción">
+
+ <div
+  *ngIf="formulario.get('descripcion')?.hasError('required')">
+
+   La descripción es obligatoria
+
+ </div>
+
+ <button type="submit">
+   Guardar
+ </button>
+
+</form>

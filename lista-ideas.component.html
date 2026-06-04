@@ -1,0 +1,26 @@
+<app-formulario-idea
+ (nuevaIdea)="agregarIdea($event)">
+</app-formulario-idea>
+
+<ul>
+
+ <li *ngFor="let idea of ideas$ | async">
+
+   {{ idea.titulo }}
+   - Votos: {{ idea.votos }}
+
+   <button (click)="votoPositivo(idea.id)">
+     +
+   </button>
+
+   <button (click)="votoNegativo(idea.id)">
+     -
+   </button>
+
+   <button (click)="eliminar(idea.id)">
+     Eliminar
+   </button>
+
+ </li>
+
+</ul>
